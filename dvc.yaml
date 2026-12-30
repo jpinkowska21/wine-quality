@@ -1,0 +1,18 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - data/raw/winequality.csv
+    - src/preprocess.py
+    outs:
+    - data/processed/wine.csv
+  train:
+    cmd: python src/train.py
+    deps:
+    - data/processed/wine.csv
+    - src/train.py
+    outs:
+    - models/model.pkl
+    metrics:
+    - metrics.json:
+        cache: false
