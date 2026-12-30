@@ -19,7 +19,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 # Train the model
-model = RandomForestClassifier(n_estimators=100, random_state=SEED)
+model = RandomForestClassifier(n_estimators=200, random_state=SEED)
 model.fit(X_train, y_train)
 
 # Evaluate the model

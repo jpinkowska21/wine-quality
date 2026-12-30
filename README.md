@@ -68,3 +68,43 @@ To return to the latest version:
 git checkout main
 dvc pull
 ```
+
+## Git workflow
+
+- `main` - stable version of the project
+- `dev` - integration branch
+- `feature/preprocessing` - data preprocessing script
+- `feature/training` - model training and evaluation script
+
+Feature branches were merged into `dev`, and `dev` was merged into `main`.
+
+## DVC pipeline
+
+The pipeline is defined in `dvc.yaml` and has two stages:
+
+- `preprocess` - removes duplicates and creates the target column `good`
+- `train` - trains a random forest, evaluates it and saves the model and metrics
+
+Run the pipeline and show the results:
+
+```bash
+dvc repro
+dvc metrics show
+```
+
+Show the pipeline structure:
+
+```bash
+dvc dag
+```
+
+### Pipeline executions
+
+| Run | Change | preprocess | train |
+|---|---|---|---|
+| 1 | first run | executed | executed |
+| 2 | no changes | skipped | skipped |
+| 3 | `n_estimators` changed from 100 to 200 | skipped | executed |
+
+DVC compares the current files with the hashes saved in `dvc.lock`
+and runs only the stages whose dependencies have changed.
