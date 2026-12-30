@@ -52,6 +52,7 @@ In `data-v2`, white wines were appended to the original file. The columns did no
 The data is stored in a public Azure container, so no credentials are needed:
 
 ```bash
+export AZURE_STORAGE_ANON=true
 dvc pull
 ```
 
@@ -108,3 +109,52 @@ dvc dag
 
 DVC compares the current files with the hashes saved in `dvc.lock`
 and runs only the stages whose dependencies have changed.
+
+## Experiments
+
+Both experiments use the same code and parameters. Only the dataset version is different.
+
+| | `experiment-v1` | `experiment-v2` |
+|---|---|---|
+| Dataset | `data-v1` (red wines) | `data-v2` (red and white wines) |
+| Rows after preprocessing | 1359 | 5318 |
+| Accuracy | 0.7721 | 0.7641 |
+| F1 score | 0.7877 | 0.8175 |
+
+Accuracy is similar in both experiments, while F1 is higher in `experiment-v2`.
+Each experiment is evaluated on a test set taken from its own dataset version,
+so the results are not directly comparable.
+
+`experiment-v2` was created first, because the pipeline was developed on the latest data.
+`experiment-v1` was then run on the branch `experiment/red-wine`.
+
+### Restoring and reproducing an experiment
+
+```bash
+export AZURE_STORAGE_ANON=true
+git checkout experiment-v1    # or experiment-v2
+dvc pull
+dvc repro --force
+dvc metrics show
+git status
+```
+
+Compare both experiments:
+
+```bash
+dvc metrics diff experiment-v1 experiment-v2
+```
+
+### Evidence of reproduction
+
+The repository was cloned into a new directory, dependencies were installed from
+`requirements.txt`, and data was downloaded from Azure without credentials.
+Both experiments were run again with `dvc repro --force`:
+
+| Experiment | Saved accuracy | Reproduced accuracy | `git status` after the run |
+|---|---|---|---|
+| `experiment-v1` | 0.7721 | 0.7721 | working tree clean |
+| `experiment-v2` | 0.7641 | 0.7641 | working tree clean |
+
+A clean working tree means that `metrics.json` and `dvc.lock` did not change,
+so the data, model and metrics are identical. A fixed random seed (123) is used.
