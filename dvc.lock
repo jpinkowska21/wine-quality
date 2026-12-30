@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/raw/winequality.csv
       hash: md5
-      md5: df99692b6239f4ca6c2a7d5f3decbe5c
-      size: 348455
+      md5: 2daeecee174368f8a33b82c8cccae3a5
+      size: 84199
     - path: src/preprocess.py
       hash: md5
       md5: e169d56646f8ceff1025c44a79b2a8f7
@@ -14,15 +14,15 @@ stages:
     outs:
     - path: data/processed/wine.csv
       hash: md5
-      md5: 2f8742cd36fcd8b2beb14abb2a3616f9
-      size: 310264
+      md5: 67cd1852037f20840e942b3b84234231
+      size: 78191
   train:
     cmd: python src/train.py
     deps:
     - path: data/processed/wine.csv
       hash: md5
-      md5: 2f8742cd36fcd8b2beb14abb2a3616f9
-      size: 310264
+      md5: 67cd1852037f20840e942b3b84234231
+      size: 78191
     - path: src/train.py
       hash: md5
       md5: fc482961db7dab438e2851405b6f8cc3
@@ -30,9 +30,9 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: da79854449cbdc2c6c09786e1eb78491
+      md5: 786afd995bd86de9e943eaba92ec4532
       size: 62
     - path: models/model.pkl
       hash: md5
-      md5: f19a81d4d93006c3c30f7d74d3797f24
-      size: 28856127
+      md5: a5469f81db0adac3d07a972bfde4821b
+      size: 7836187
